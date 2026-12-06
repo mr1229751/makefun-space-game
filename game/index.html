@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DRIFTLIGHT — a space exploration game</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <header>
+    <div class="brand">DRIFTLIGHT <span>· survey skiff KESTREL · the Vesper Reach</span></div>
+    <div id="hud-day">DAY 1</div>
+  </header>
+  <div id="objective">Objective: recover the 3 lost beacon cores.</div>
+  <main>
+    <canvas id="map" width="840" height="600"></canvas>
+    <aside>
+      <section id="hud">
+        <div class="hud-row"><span>FUEL</span><b id="hud-fuel">120</b><div class="bar"><i id="fuel-bar"></i></div></div>
+        <div class="hud-row"><span>HULL</span><b id="hud-hull">100</b><div class="bar"><i id="hull-bar"></i></div></div>
+        <div class="hud-grid">
+          <div><span>SAMPLES</span><b id="hud-samples">0/12</b></div>
+          <div><span>SCIENCE</span><b id="hud-science">0</b></div>
+          <div><span>CREDITS</span><b id="hud-credits">20</b></div>
+          <div class="beacon-cell"><span>BEACONS</span><b id="hud-beacons">0/3</b></div>
+        </div>
+      </section>
+      <section id="site-card">
+        <h2 id="site-name">Halcyon Station</h2>
+        <div id="site-kind">STATION</div>
+        <p id="site-blurb"></p>
+        <p id="site-scan"></p>
+        <div id="site-actions"></div>
+      </section>
+      <section id="log-card">
+        <h3>CAPTAIN'S LOG</h3>
+        <ol id="log"></ol>
+      </section>
+    </aside>
+  </main>
+  <footer>
+    CLICK a site to select · DOUBLE-CLICK or ENTER to jump · S scan · G work · B sell · F refuel · R repair · ARROW keys change target
+  </footer>
+
+  <div id="title-screen" class="overlay">
+    <div class="sheet">
+      <h1>DRIFTLIGHT</h1>
+      <p class="tagline">Three colony beacons have gone dark in the Vesper Reach.<br>You are the survey skiff <b>KESTREL</b>. Light them again.</p>
+      <div class="how">
+        <div><b>THE MAP</b><span>12 sites: stations, worlds, a belt, anomalies, a derelict. Click to select a site; jump to it and the jump burns fuel by distance.</span></div>
+        <div><b>THE LOOP</b><span>SCAN a site to learn its secret. HARVEST samples, SALVAGE wrecks, STUDY anomalies. Sell samples at stations to buy fuel and repairs.</span></div>
+        <div><b>THE GOAL</b><span>Follow the ? SIGNAL markers. Recover all 3 beacon cores, then return to Halcyon Station. Run dry away from a station and the voyage ends.</span></div>
+      </div>
+      <button id="begin-btn">BEGIN THE VOYAGE</button>
+      <p class="keys">Keyboard: arrows select · Enter jump · S scan · G work · B sell · F refuel · R repair</p>
+    </div>
+  </div>
+
+  <div id="end-screen" class="overlay hidden">
+    <div class="sheet">
+      <h1 id="end-title">THE REACH LIGHTS UP</h1>
+      <p class="tagline" id="end-sub"></p>
+      <div id="end-stats"></div>
+      <h3 class="end-h">FROM THE CAPTAIN'S LOG</h3>
+      <ul id="end-highlights"></ul>
+      <button id="again-btn">FLY AGAIN</button>
+    </div>
+  </div>
+</div>
+<script type="module" src="./src/game.js"></script>
+</body>
+</html>
